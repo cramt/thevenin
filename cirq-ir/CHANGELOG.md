@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1](https://github.com/cramt/thevenin/compare/cirq-ir-v0.5.0...cirq-ir-v0.5.1) - 2026-12-13
+
+### Other
+
+- run jobs through the flake devShell; fix clippy 1.100 lints
+
 ## [0.1.0](https://github.com/cramt/thevenin/releases/tag/cirq-ir-v0.1.0) - 2026-04-26
 
 ### Added
