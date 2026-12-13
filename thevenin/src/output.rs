@@ -598,7 +598,7 @@ fn format_op_section(out: &mut String, netlist: &Netlist, result: &SimResult) {
             && let Some(real) = vec.data.try_real()
             && !real.is_empty()
         {
-            out.push_str(&format!("\t{:<38}{:>15}\n", &vec.name, format_sci(real[0])));
+            out.push_str(&format!("\t{:<38}{:>15}\n", vec.name, format_sci(real[0])));
         }
     }
 

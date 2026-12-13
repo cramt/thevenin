@@ -14,13 +14,13 @@ faer.workspace = true
 thevenin-types = { path = "../thevenin-types", version = "0.5.0" }
 thevenin-xspice = { path = "../thevenin-xspice", version = "0.5.0" }
 cirq-ir = { path = "../cirq-ir", version = "0.5.0" }
-cirq-frontend = { path = "../cirq-frontend", version = "0.5.0" }
 libm = "0.2"
 
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 rayon = "1"
 
 [dev-dependencies]
+cirq-frontend = { path = "../cirq-frontend", version = "0.5.0" }
 approx = "0.5"
 wasm-bindgen-test.workspace = true
 getrandom = { version = "0.4", features = ["wasm_js"] }

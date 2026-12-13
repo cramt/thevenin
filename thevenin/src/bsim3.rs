@@ -1906,13 +1906,12 @@ pub fn bsim3_companion(
     let vgst_nvt = vgst / t10;
     let exp_arg = (2.0 * sp.voff - vgst) / t10;
 
-    let vgsteff;
-    if vgst_nvt > EXP_THRESHOLD {
-        vgsteff = vgst;
+    let vgsteff = if vgst_nvt > EXP_THRESHOLD {
+        vgst
     } else if exp_arg > EXP_THRESHOLD {
         let t0 = (vgst - sp.voff) / (n * vtm);
         let exp_vgst = t0.exp();
-        vgsteff = vtm * sp.cdep0 / cox * exp_vgst;
+        vtm * sp.cdep0 / cox * exp_vgst
     } else {
         let exp_vgst = safe_exp(vgst_nvt);
         let t1 = t10 * (1.0 + exp_vgst).ln();
@@ -1920,8 +1919,8 @@ pub fn bsim3_companion(
         let d_t2_d_vg = -cox / (vtm * sp.cdep0) * safe_exp(exp_arg);
         let t2 = 1.0 - t10 * d_t2_d_vg;
 
-        vgsteff = t1 / t2;
-    }
+        t1 / t2
+    };
     let vgsteff = vgsteff.max(1e-20);
 
     // Effective channel geometry
@@ -2474,20 +2473,19 @@ fn bsim3_total_charges(
     let vgst_nvt = vgst / t10;
     let exp_arg = (2.0 * sp.voff - vgst) / t10;
 
-    let vgsteff;
-    if vgst_nvt > EXP_THRESHOLD {
-        vgsteff = vgst;
+    let vgsteff = if vgst_nvt > EXP_THRESHOLD {
+        vgst
     } else if exp_arg > EXP_THRESHOLD {
         let t0 = (vgst - sp.voff) / (n * vtm);
         let exp_vgst = t0.exp();
-        vgsteff = vtm * sp.cdep0 / cox * exp_vgst;
+        vtm * sp.cdep0 / cox * exp_vgst
     } else {
         let exp_vgst = safe_exp(vgst_nvt);
         let t1 = t10 * (1.0 + exp_vgst).ln();
         let d_t2_d_vg = -cox / (vtm * sp.cdep0) * safe_exp(exp_arg);
         let t2 = 1.0 - t10 * d_t2_d_vg;
-        vgsteff = t1 / t2;
-    }
+        t1 / t2
+    };
     let vgsteff = vgsteff.max(1e-20);
 
     // Effective channel width

@@ -479,14 +479,12 @@ impl Mos3Model {
         // ── Saturation voltage (with / without velocity saturation) ────
         let mut vdsat;
         let dvsdvg;
-        let dvsdvd;
-        let dvsdvb;
+
         let mut onvdsc = 0.0;
-        if self.vmax <= 0.0 {
+        let (dvsdvd, dvsdvb) = if self.vmax <= 0.0 {
             vdsat = (vgsx - vth) * onfbdy;
             dvsdvg = onfbdy;
-            dvsdvd = -dvsdvg * dvtdvd;
-            dvsdvb = -dvsdvg * dvtdvb - vdsat * dfbdvb * onfbdy;
+            (-dvsdvg * dvtdvd, -dvsdvg * dvtdvb - vdsat * dfbdvb * onfbdy)
         } else {
             let vdsc = l_eff * self.vmax / us;
             onvdsc = 1.0 / vdsc;
@@ -505,9 +503,8 @@ impl Mos3Model {
             } else {
                 dvsdga
             };
-            dvsdvd = -dvsdvg * dvtdvd;
-            dvsdvb = -dvsdvg * dvtdvb - arga * dvsdga * dfbdvb;
-        }
+            (-dvsdvg * dvtdvd, -dvsdvg * dvtdvb - arga * dvsdga * dfbdvb)
+        };
 
         let vds_mode = mode as f64 * vds; // ngspice's (here->MOS3mode*vds)
         let vdsx = vds_mode.min(vdsat);

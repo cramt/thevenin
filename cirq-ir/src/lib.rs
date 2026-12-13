@@ -1464,7 +1464,7 @@ mod measure_parse {
 
         fn parse_or(&mut self) -> Result<MeasArith, MeasParseError> {
             let mut lhs = self.parse_and()?;
-            while self.consume2([b'|', b'|']) {
+            while self.consume2(*b"||") {
                 let rhs = self.parse_and()?;
                 lhs = MeasArith::BinOp(Box::new(lhs), ArithOp::Or, Box::new(rhs));
             }
@@ -1473,7 +1473,7 @@ mod measure_parse {
 
         fn parse_and(&mut self) -> Result<MeasArith, MeasParseError> {
             let mut lhs = self.parse_cmp()?;
-            while self.consume2([b'&', b'&']) {
+            while self.consume2(*b"&&") {
                 let rhs = self.parse_cmp()?;
                 lhs = MeasArith::BinOp(Box::new(lhs), ArithOp::And, Box::new(rhs));
             }
@@ -1485,13 +1485,13 @@ mod measure_parse {
             loop {
                 self.skip_ws();
                 // Two-char operators must be tested before the one-char `<`/`>`.
-                let op = if self.consume2([b'<', b'=']) {
+                let op = if self.consume2(*b"<=") {
                     ArithOp::Le
-                } else if self.consume2([b'>', b'=']) {
+                } else if self.consume2(*b">=") {
                     ArithOp::Ge
-                } else if self.consume2([b'=', b'=']) {
+                } else if self.consume2(*b"==") {
                     ArithOp::Eq
-                } else if self.consume2([b'!', b'=']) {
+                } else if self.consume2(*b"!=") {
                     ArithOp::Ne
                 } else if self.consume(b'<') {
                     ArithOp::Lt

@@ -153,9 +153,6 @@ checksum = "613afe47fcd5fac7ccf1db93babcb082c5994d996f20b8b159f2ad1658eb5724"
 [[package]]
 name = "cirq-ast"
 version = "0.5.0"
-dependencies = [
- "thiserror 2.0.18",
-]
 
 [[package]]
 name = "cirq-control-grammar"
@@ -193,9 +190,7 @@ dependencies = [
 name = "cirq-ir"
 version = "0.5.0"
 dependencies = [
- "cirq-ast",
  "cirq-control-grammar",
- "thiserror 2.0.18",
  "tree-sitter",
 ]
 

@@ -6,6 +6,10 @@
 //!
 //! Reference: ngspice `src/spicelib/devices/txl/`
 
+// Index loops mirror the C source line for line, so a diff against ngspice
+// stays readable; iterator rewrites would obscure the correspondence.
+#![allow(clippy::needless_range_loop)]
+
 use crate::model_params::ModelParams;
 
 // ---------------------------------------------------------------------------

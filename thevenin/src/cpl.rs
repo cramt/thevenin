@@ -7,6 +7,10 @@
 //!
 //! Reference: ngspice `src/spicelib/devices/cpl/`
 
+// Index loops mirror the C source line for line, so a diff against ngspice
+// stays readable; iterator rewrites would obscure the correspondence.
+#![allow(clippy::needless_range_loop)]
+
 use crate::model_params::ModelParams;
 use crate::txl::Term;
 
@@ -154,7 +158,6 @@ impl CplModel {
             }
         }
 
-        #[allow(clippy::needless_range_loop)]
         let unpack = |vals: &[f64], dim: usize| -> Vec<Vec<f64>> {
             let mut m = vec![vec![0.0; dim]; dim];
             let mut idx = 0;
@@ -175,7 +178,6 @@ impl CplModel {
         // to >= 1e-4, matching ngspice cplsetup.c line 475:
         //   R_m[i][j] = MAX(f, 1.0e-4);
         // This applies to both diagonal and off-diagonal entries.
-        #[allow(clippy::needless_range_loop)]
         for i in 0..dim {
             for j in i..dim {
                 if r_m[i][j] < 1.0e-4 {
@@ -304,7 +306,6 @@ struct MaxEntry {
     value: f64,
 }
 
-#[allow(clippy::needless_range_loop)]
 fn diag(
     zy: &mut [[f64; MAX_DIM]; MAX_DIM],
     sv: &mut [[f64; MAX_DIM]; MAX_DIM],
@@ -484,7 +485,6 @@ fn rotate(
 // Setup: Gaussian elimination
 // ---------------------------------------------------------------------------
 
-#[allow(clippy::needless_range_loop)]
 fn gaussian_elimination_large(a: &mut [[f64; 2 * MAX_DIM]; MAX_DIM], dims: usize, inv: bool) {
     let dim_cols = if inv { 2 * dims } else { dims };
 
@@ -537,7 +537,6 @@ fn gaussian_elimination_large(a: &mut [[f64; 2 * MAX_DIM]; MAX_DIM], dims: usize
     }
 }
 
-#[allow(clippy::needless_range_loop)]
 fn gaussian_elimination_small(at: &mut [[f64; 4]; 4], dims: usize) {
     for i in 0..dims {
         let mut imax = i;
@@ -859,7 +858,6 @@ fn mult_p(p1: &[f64], p2: &[f64], d1: usize, d2: usize, d3: usize) -> Vec<f64> {
 
 /// Run the full CPL setup: eigendecomposition + polynomial fitting + Padé.
 /// Returns the CpLine structure with pre-computed h1t/h2t/h3t terms.
-#[allow(clippy::needless_range_loop)]
 pub fn setup_cpline(model: &CplModel) -> CpLine {
     let dim = model.dim;
     let deg_o = LEFT_DEG;
@@ -1027,7 +1025,6 @@ pub fn setup_cpline(model: &CplModel) -> CpLine {
 // Setup helpers
 // ---------------------------------------------------------------------------
 
-#[allow(clippy::needless_range_loop)]
 fn loop_zy(ws: &mut CplSetup, y: f64) {
     let dim = ws.dim;
 
@@ -1176,7 +1173,6 @@ fn eval_frequency(ws: &mut CplSetup, deg_o: usize) {
     }
 }
 
-#[allow(clippy::needless_range_loop)]
 fn eval_si_si_1(ws: &mut CplSetup, y: f64) {
     let dim = ws.dim;
 
@@ -1217,7 +1213,6 @@ fn eval_si_si_1(ws: &mut CplSetup, y: f64) {
     }
 }
 
-#[allow(clippy::needless_range_loop)]
 fn store_si_sv_1(ws: &mut CplSetup, ind: usize) {
     let dim = ws.dim;
     for i in 0..dim {
@@ -1231,7 +1226,6 @@ fn store_si_sv_1(ws: &mut CplSetup, ind: usize) {
     }
 }
 
-#[allow(clippy::needless_range_loop)]
 fn store_vals(ws: &mut CplSetup, ind: usize) {
     let dim = ws.dim;
     for i in 0..dim {
@@ -1254,7 +1248,6 @@ fn poly_matrix_fit(data: &mut [Vec<Vec<f64>>], dim: usize, deg: usize, freq: &[f
     }
 }
 
-#[allow(clippy::needless_range_loop)]
 fn matrix_p_mult_fn(
     a_in: &[Vec<Vec<f64>>],
     d1: &[Vec<f64>],
@@ -1352,7 +1345,6 @@ fn generate_siv(ws: &CplSetup, dim: usize, deg_o: usize) -> Vec<Vec<SingleOut>> 
     siv
 }
 
-#[allow(clippy::needless_range_loop)]
 fn generate_iwi_iwv(
     ws: &CplSetup,
     data: &[Vec<MultOut>],
@@ -1556,7 +1548,6 @@ pub fn init_dc_state(cp: &mut CpLine, dc_v_in: &[f64], dc_v_out: &[f64]) {
 }
 
 /// Get delayed voltage/current values for all modes.
-#[allow(clippy::needless_range_loop)]
 fn get_pvs_vi(t1: i64, t2: i64, cp: &mut CpLine) -> DelayedValues {
     let no_l = cp.no_l;
     let mk = || vec![vec![0.0; no_l]; no_l];
@@ -1786,7 +1777,6 @@ pub fn update_delayed_cnv_cpl(cp: &mut CpLine, h: f64) {
 }
 
 /// Prepare CPL transient stamp (once per timestep).
-#[allow(clippy::needless_range_loop)]
 pub fn prepare_cpl_transient(
     inst: &mut CplInstance,
     num_nodes: usize,

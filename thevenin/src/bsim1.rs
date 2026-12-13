@@ -607,16 +607,13 @@ impl Bsim1Instance {
 
         // b1eval.c lines 159-186: process Ugs, Uds, Eta into local effective
         // values. Each carries derivatives w.r.t. Vbs / Vds.
-        let ugs;
-        let dugs_dvbs;
+
         let raw_ugs = s.ugs + s.ugs_b * vbs;
-        if raw_ugs <= 0.0 {
-            ugs = 0.0;
-            dugs_dvbs = 0.0;
+        let (ugs, dugs_dvbs) = if raw_ugs <= 0.0 {
+            (0.0, 0.0)
         } else {
-            ugs = raw_ugs;
-            dugs_dvbs = s.ugs_b;
-        }
+            (raw_ugs, s.ugs_b)
+        };
 
         let mut uds;
         let duds_dvbs;
